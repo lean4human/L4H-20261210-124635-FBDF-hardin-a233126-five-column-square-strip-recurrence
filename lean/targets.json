@@ -24,6 +24,30 @@
           "value": "六阶递推将任意高度的归一化合法着色计数归结为六个初始值，避免直接枚举随高度指数增长的数组。"
         }
       },
+      "review": {
+        "boundary_cases": "At height one there are no vertical bonds. At the first recurrence instance its least predecessor is a(1).",
+        "correspondence": {
+          "conclusion": "Over ℤ the count at k + 7 equals the six preceding counts with their source coefficients for every natural index k.",
+          "correspondence": "With k = n − 7 in Lean, the left index is n and the right indices are n − j for each j from one to six.",
+          "definitions": "The finite function space and the Legal filter encode the literal width-five arrays in NAME.",
+          "hypotheses": "The count enforces the zero corner, horizontal and vertical side restrictions, and two strict row-major precedence conditions.",
+          "reviewer": "site-review-FYbMbZ01Bd3h3SeILym4ayfgO6g9dehbyWA5anpQknE",
+          "scope": "The target covers the five-column identity at all source heights for which the six positive predecessors exist.",
+          "source_statement": "NAME and OFFSET define the count and first index, and FORMULA states one empirical recurrence with six predecessors."
+        },
+        "dependencies": "The target uses the literal array count and the source identity. The fixed TrureTuring result supplies the later proof.",
+        "domains": "The counted arrays have positive height, five columns, and six available entries. The signed recurrence uses integers.",
+        "evidence": {
+          "audit_sha256": "3daaa937aa3da17720bc631858f3cd7c443187ab5b2033fc551647aac427aab7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a07849e6d27b497cd1bcae4497978895a0956b2cffa123ba9e2411dfd2cdff14"
+        },
+        "nonvacuity": "An alternating zero-one pattern across rows and columns supplies a legal array at every positive height.",
+        "preparer": "site-publication-33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
+        "reviewer": "site-review-FYbMbZ01Bd3h3SeILym4ayfgO6g9dehbyWA5anpQknE",
+        "source_sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d",
+        "target_digest": "c2a08f9d79b7bf54008b7a34a8168990f7caddd010e547a4abde59574cfefaf1"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
         "sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2a08f9d79b7bf54008b7a34a8168990f7caddd010e547a4abde59574cfefaf1"
     }
   }
