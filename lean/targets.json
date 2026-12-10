@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-124635-FBDF-hardin-a233126-five-column-square-strip-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ count the normalized six-colour arrays described in the assumptions. Prove that for every integer $n\\ge 7$,\n$$\\begin{aligned}\na(n)={}&544a(n-1)-82944a(n-2)\\\\\n&+5144576a(n-3)-146800640a(n-4)\\\\\n&+1879048192a(n-5)-8589934592a(n-6).\n\\end{aligned}$$",
+          "title": "Hardin’s empirical recurrence for OEIS A233126 (five-column six-colour square strips)",
+          "value": "The recurrence reduces exact counts of these normalized colourings at arbitrary strip heights to six initial counts, replacing enumeration of exponentially many arrays."
+        },
+        "zh": {
+          "statement": "令 $a(n)$ 为假设中规定的归一化六色数组的个数。证明对每个整数 $n\\ge 7$，均有\n$$\\begin{aligned}\na(n)={}&544a(n-1)-82944a(n-2)\\\\\n&+5144576a(n-3)-146800640a(n-4)\\\\\n&+1879048192a(n-5)-8589934592a(n-6).\n\\end{aligned}$$",
+          "title": "Hardin 的 OEIS A233126 经验递推式（五列六色方格条带）",
+          "value": "六阶递推将任意高度的归一化合法着色计数归结为六个初始值，避免直接枚举随高度指数增长的数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A233126, NAME; OFFSET 1,1; FORMULA, the line beginning “Empirical: a(n) = 544*a(n-1)”; AUTHOR, R. H. Hardin, Dec 04 2013.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is credited with OEIS A233126, dated 4 December 2013, which lists the recurrence as empirical. The precise revision date of the formula is unverified. The TrureTuring team subsequently proved the literal-array recurrence for every height at least seven in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233126SquareStrip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
+        "sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d"
+      },
+      "state": "preparing",
+      "target_digest": "c2a08f9d79b7bf54008b7a34a8168990f7caddd010e547a4abde59574cfefaf1"
+    }
+  }
 }
