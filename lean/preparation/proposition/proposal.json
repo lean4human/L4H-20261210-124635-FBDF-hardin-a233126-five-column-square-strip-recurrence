@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 5$ arrays with entries in $\\{0,1,2,3,4,5\\}$ satisfying all of the following.",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def HardinA233126.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 =>\n    HardinA233126.Legal A)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The top-left cell is $0$.",
+      "id": "top-left-zero",
+      "lean_fragment": "(∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If cells sharing a horizontal or vertical side have entries $x,y$, then $x\\ne y$ and $x+y\\ne 5$.",
+      "id": "horizontal-bonds",
+      "lean_fragment": "def HardinA233126.rowLegal (c : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧\n    (c j.castSucc).val + (c j.succ).val ≠ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If cells sharing a horizontal or vertical side have entries $x,y$, then $x\\ne y$ and $x+y\\ne 5$.",
+      "id": "vertical-bonds",
+      "lean_fragment": "def HardinA233126.bonds (c d : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 5, c j ≠ d j ∧ (c j).val + (d j).val ≠ 5\n\n/-- The normalized arrays counted by OEIS A233126. -/\ndef HardinA233126.Legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, HardinA233126.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      HardinA233126.bonds (fun j => A (i, j))\n        (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    HardinA233126.normal (false, false) (fun i j => A (i, j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In row-major order (left to right within each row, from the top row down), every occurrence of $2$, $3$ or $4$ has an earlier occurrence of $1$, and every occurrence of $3$ has an earlier occurrence of $2$.",
+      "id": "row-major-normalization",
+      "lean_fragment": "def HardinA233126.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 6)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\n/-- The two flags record whether colours 1 and 2 have already occurred.\n    For a whole array both flags are false. -/\ndef HardinA233126.normal {n : ℕ} (s : Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 6) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n    s.1 = true ∨ HardinA233126.prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ HardinA233126.prior f i j 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the normalized six-colour arrays described in the assumptions. Prove that for every integer $n\\ge 7$,\n$$\\begin{aligned}\na(n)={}&544a(n-1)-82944a(n-2)\\\\\n&+5144576a(n-3)-146800640a(n-4)\\\\\n&+1879048192a(n-5)-8589934592a(n-6).\n\\end{aligned}$$",
+      "id": "order-six-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233126.a (n + 7) : ℤ) =\n      544 * HardinA233126.a (n + 6) - 82944 * HardinA233126.a (n + 5) +\n      5144576 * HardinA233126.a (n + 4) - 146800640 * HardinA233126.a (n + 3) +\n      1879048192 * HardinA233126.a (n + 2) - 8589934592 * HardinA233126.a (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the six-term recurrence for the literal array count at every admissible height. The first six counts determine the later ones.",
+      "credit": "R. H. Hardin is credited for OEIS A233126, whose entry is dated 4 December 2013. The fixed Lean declaration records the later TrureTuring proof.",
+      "motivation": "The five-column strip asks for counts of normalized six-colour arrays under horizontal and vertical bond exclusions.",
+      "statement": "Let $a(n)$ count the normalized six-colour arrays described in the assumptions. Prove that for every integer $n\\ge 7$,\n$$\\begin{aligned}\na(n)={}&544a(n-1)-82944a(n-2)\\\\\n&+5144576a(n-3)-146800640a(n-4)\\\\\n&+1879048192a(n-5)-8589934592a(n-6).\n\\end{aligned}$$",
+      "title": "Hardin’s empirical recurrence for OEIS A233126 (five-column six-colour square strips)"
+    },
+    "zh": {
+      "contribution": "Lean 目标给出对每个允许高度成立的六阶数组计数递推式，后续计数由前六项确定。",
+      "credit": "OEIS A233126 的条目署名为 R. H. Hardin，日期为 2013 年 12 月 4 日。后来的形式化证明归功于固定声明所在的 TrureTuring 团队。",
+      "motivation": "五列条带的六色计数同时受相邻排除、左上角固定和行优先归一化条件约束。",
+      "statement": "令 $a(n)$ 为假设中规定的归一化六色数组的个数。证明对每个整数 $n\\ge 7$，均有\n$$\\begin{aligned}\na(n)={}&544a(n-1)-82944a(n-2)\\\\\n&+5144576a(n-3)-146800640a(n-4)\\\\\n&+1879048192a(n-5)-8589934592a(n-6).\n\\end{aligned}$$",
+      "title": "Hardin 的 OEIS A233126 经验递推式（五列六色方格条带）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-124635-FBDF-hardin-a233126-five-column-square-strip-recurrence",
+  "review_scope": {
+    "boundary_cases": "At height one there are no vertical bonds. At the first recurrence instance its least predecessor is a(1).",
+    "correspondence": {
+      "conclusion": "Over ℤ the count at k + 7 equals the six preceding counts with their source coefficients for every natural index k.",
+      "correspondence": "With k = n − 7 in Lean, the left index is n and the right indices are n − j for each j from one to six.",
+      "definitions": "The finite function space and the Legal filter encode the literal width-five arrays in NAME.",
+      "hypotheses": "The count enforces the zero corner, horizontal and vertical side restrictions, and two strict row-major precedence conditions.",
+      "reviewer": "site-review-FYbMbZ01Bd3h3SeILym4ayfgO6g9dehbyWA5anpQknE",
+      "scope": "The target covers the five-column identity at all source heights for which the six positive predecessors exist.",
+      "source_statement": "NAME and OFFSET define the count and first index, and FORMULA states one empirical recurrence with six predecessors."
+    },
+    "dependencies": "The target uses the literal array count and the source identity. The fixed TrureTuring result supplies the later proof.",
+    "domains": "The counted arrays have positive height, five columns, and six available entries. The signed recurrence uses integers.",
+    "nonvacuity": "An alternating zero-one pattern across rows and columns supplies a legal array at every positive height.",
+    "preparer": "site-publication-33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
+    "reviewer": "site-review-FYbMbZ01Bd3h3SeILym4ayfgO6g9dehbyWA5anpQknE",
+    "source_sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d",
+    "target_digest": "c2a08f9d79b7bf54008b7a34a8168990f7caddd010e547a4abde59574cfefaf1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A233126, NAME; OFFSET 1,1; FORMULA, the line beginning “Empirical: a(n) = 544*a(n-1)”; AUTHOR, R. H. Hardin, Dec 04 2013.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is credited with OEIS A233126, dated 4 December 2013, which lists the recurrence as empirical. The precise revision date of the formula is unverified. The TrureTuring team subsequently proved the literal-array recurrence for every height at least seven in D5.S3.Combinatorics.TraceAvoidingArrays.HardinA233126SquareStrip.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "33d6062497830e7c4f44fcccaf6c06a4c918f1ed",
+    "sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d"
+  },
+  "source_digest": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d",
+  "sources": {
+    "README.md": {
+      "sha256": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A cell of colour d strictly precedes (i,j) in row-major order. -/\ndef HardinA233126.prior {n : ℕ} (f : Fin n → Fin 5 → Fin 6)\n    (i : Fin n) (j : Fin 5) (d : Fin 6) : Prop :=\n  ∃ r k, (r < i ∨ r = i ∧ k < j) ∧ f r k = d\n\n/-- The two flags record whether colours 1 and 2 have already occurred.\n    For a whole array both flags are false. -/\ndef HardinA233126.normal {n : ℕ} (s : Bool × Bool)\n    (f : Fin n → Fin 5 → Fin 6) : Prop :=\n  ∀ i j, ((f i j = 2 ∨ f i j = 3 ∨ f i j = 4) →\n    s.1 = true ∨ HardinA233126.prior f i j 1) ∧\n    (f i j = 3 → s.2 = true ∨ HardinA233126.prior f i j 2)\n\ndef HardinA233126.rowLegal (c : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 4, c j.castSucc ≠ c j.succ ∧\n    (c j.castSucc).val + (c j.succ).val ≠ 5\n\ndef HardinA233126.bonds (c d : Fin 5 → Fin 6) : Prop :=\n  ∀ j : Fin 5, c j ≠ d j ∧ (c j).val + (d j).val ≠ 5\n\n/-- The normalized arrays counted by OEIS A233126. -/\ndef HardinA233126.Legal {n : ℕ} (A : Fin n × Fin 5 → Fin 6) : Prop :=\n  (∃ i : Fin n, i.val = 0 ∧ A (i, 0) = 0) ∧\n    (∀ i, HardinA233126.rowLegal (fun j => A (i, j))) ∧\n    (∀ (i : Fin n) (h : i.val + 1 < n),\n      HardinA233126.bonds (fun j => A (i, j))\n        (fun j => A (⟨i.val + 1, h⟩, j))) ∧\n    HardinA233126.normal (false, false) (fun i j => A (i, j))\n\nnoncomputable def HardinA233126.a (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun A : Fin n × Fin 5 → Fin 6 =>\n    HardinA233126.Legal A)).card\n\n/-- Hardin's empirical recurrence, for all heights at least seven. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    (HardinA233126.a (n + 7) : ℤ) =\n      544 * HardinA233126.a (n + 6) - 82944 * HardinA233126.a (n + 5) +\n      5144576 * HardinA233126.a (n + 4) - 146800640 * HardinA233126.a (n + 3) +\n      1879048192 * HardinA233126.a (n + 2) - 8589934592 * HardinA233126.a (n + 1)\n",
+    "state": "preparing",
+    "target_digest": "c2a08f9d79b7bf54008b7a34a8168990f7caddd010e547a4abde59574cfefaf1"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source starts at height one. At height zero the corner witness is impossible and the recurrence uses positive indices.",
+      "clause": "array-count",
+      "conclusion": "The finite cardinality a(n) counts exactly the arrays satisfying all of those conditions.",
+      "definitions": "Functions from Fin n × Fin 5 to Fin 6 encode arrays over the six values with fixed row and column positions.",
+      "dependencies": "The count depends on the literal Legal predicate over the finite function space at the given height.",
+      "hypotheses": "The Legal filter applies the corner, horizontal and vertical bond, and row-major normalization conditions.",
+      "nonvacuity": "The source starts with count 36. A row with entries 0, 1, 0, 1, 0 satisfies every restriction.",
+      "quantifiers": "At every positive source height the count ranges over each array of that height and width five.",
+      "scope_and_credit": "Hardin’s NAME field supplies the five-column domain, the colour values and the objects counted.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one row the corner condition still applies. At height zero there is no first-row witness.",
+      "clause": "top-left-zero",
+      "conclusion": "The first conjunct of Legal requires zero at exactly the corner specified in NAME.",
+      "definitions": "An index i in Fin n of value zero identifies the first row, and the column index zero identifies the first column.",
+      "dependencies": "The corner condition uses the same row and column indices as the bond and normalization conditions.",
+      "hypotheses": "Positive height supplies a first row, and the fixed width five supplies a first column.",
+      "nonvacuity": "Each source example at height two begins with zero in the first row and first column.",
+      "quantifiers": "Every counted array has value zero at its unique first row and first column.",
+      "scope_and_credit": "Hardin’s NAME supplies this normalization for arrays at every positive source height.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last compared pair has zero-based columns three and four. There is no wraparound bond.",
+      "clause": "horizontal-bonds",
+      "conclusion": "For values zero through five, excluding the complement 5 − x is equivalent to excluding a sum of five.",
+      "definitions": "For j in Fin 4, castSucc and succ select columns j and j + 1, and .val gives ordinary colour values.",
+      "dependencies": "Legal applies rowLegal at every row. The successor-row pairs are constrained by bonds.",
+      "hypotheses": "Each horizontal pair has unequal values and its sum of ordinary values must differ from five.",
+      "nonvacuity": "The first two entries zero and one in a source example satisfy the two bond restrictions.",
+      "quantifiers": "In every row all four consecutive column pairs have to obey both restrictions.",
+      "scope_and_credit": "This clause implements the horizontal part of the local exclusion in Hardin’s NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-row strip has no such pairs and the last row has no successor. Diagonal entries share no side.",
+      "clause": "vertical-bonds",
+      "conclusion": "The vertical conjunct of Legal enforces both restrictions at every common vertical side.",
+      "definitions": "The bound i.val + 1 < n constructs the successor row. The row functions are evaluated at every j in Fin 5.",
+      "dependencies": "The successor bound and the bonds predicate select the relevant pairs within Fin n × Fin 5.",
+      "hypotheses": "The endpoint values must differ and their natural-value sum must differ from five.",
+      "nonvacuity": "The source gives two-row examples, including the first-column vertical pair zero and one.",
+      "quantifiers": "For every pair of consecutive rows the condition applies to all five same-column pairs.",
+      "scope_and_credit": "This is the vertical part of the exclusion in Hardin’s NAME, with the same value restrictions as for horizontal pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a triggering colour is absent its implication is vacuous, and a witness must strictly precede the cell.",
+      "clause": "row-major-normalization",
+      "conclusion": "The two implications express the source’s two row-major precedence requirements on triggering colours.",
+      "definitions": "The strict prior predicate compares rows first and then compares columns within equal rows.",
+      "dependencies": "The prior predicate supplies witnesses for normal, and the two false flags specialize it to a whole array.",
+      "hypotheses": "Legal passes both flags as false, so the required earlier occurrences have to be inside the array.",
+      "nonvacuity": "One OEIS example uses only 0, 1, 2 and 5, and an earlier 1 witnesses each 2 it contains.",
+      "quantifiers": "Every 2, 3 or 4 has an earlier 1, and every 3 also has an earlier 2. These conditions are checked at every cell.",
+      "scope_and_credit": "The literal colour labels and their strict row-major precedence come from Hardin’s NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the equality expresses a(7) in terms of a(6) down through a(1).",
+      "clause": "order-six-recurrence",
+      "conclusion": "The signed coefficients are 544, −82944, 5144576, −146800640, 1879048192 and −8589934592 in predecessor order.",
+      "definitions": "Both sides use the same finite array count, and the coercion to ℤ gives signed arithmetic.",
+      "dependencies": "The identity depends on the literal count. The fixed upstream result uses the same integer equality and index shifts.",
+      "hypotheses": "OFFSET 1,1 starts the sequence at one, so the sixth predecessor first applies at height seven.",
+      "nonvacuity": "The domain includes seven and every larger integer height, with no further premise on the count.",
+      "quantifiers": "Each integer height at least seven is k + 7 for a unique k in ℕ, and every such k occurs.",
+      "scope_and_credit": "The empirical recurrence is recorded in Hardin’s OEIS entry. The later formal proof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a07849e6d27b497cd1bcae4497978895a0956b2cffa123ba9e2411dfd2cdff14",
+  "repository": "lean4human/L4H-20261210-124635-FBDF-hardin-a233126-five-column-square-strip-recurrence",
+  "reviewer_operation": "site-review-FYbMbZ01Bd3h3SeILym4ayfgO6g9dehbyWA5anpQknE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full OEIS entry gives the width and colour range, the fixed corner, both side exclusions, row-major precedence, the positive offset, and one empirical recurrence. Each has a frozen README excerpt and Lean fragment. The offset and the six predecessor positions give first height seven, and both decoded languages preserve all six signed terms.",
+  "source_digest": "d9c57f5d2f5efb8f07bcf2a94040a18a04e83302ed2be3b59c662744a4bc9e9d",
+  "target_id": "proposition"
+}
